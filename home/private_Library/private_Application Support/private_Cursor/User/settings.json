@@ -7,8 +7,53 @@
     "files.autoSave": "onFocusChange",
     "terminal.integrated.fontFamily": "MesloLGS NF",
     "yaml.schemas": {
-        "file:///Users/claudio/.cursor/extensions/atlassian.atlascode-3.4.17/resources/schemas/pipelines-schema.json": "bitbucket-pipelines.yml"
+        "file:///Users/claudio/.cursor/extensions/atlassian.atlascode-4.0.2-universal/resources/schemas/pipelines-schema.json": "bitbucket-pipelines.yml"
     },
     "redhat.telemetry.enabled": false,
-    "window.zoomLevel": 0.7
+    "window.zoomLevel": 0.7,
+    "cursor-retrieval.canAttemptGithubLogin": false,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "diffEditor.ignoreTrimWhitespace": false,
+    "atlascode.jira.lastCreateSiteAndProject": {
+        "siteId": "",
+        "projectKey": "CHIR"
+    },
+    "explorer.confirmDragAndDrop": false,
+    "diffEditor.maxComputationTime": 0,
+    "makefile.configureOnOpen": true,
+    "gitlens.views.commits.showStashes": true,
+    "notebook.lineNumbers": "on",
+    "atlascode.bitbucket.pipelines.monitorEnabled": false,
+    "jupyter.widgetScriptSources": [
+        "jsdelivr.com",
+        "unpkg.com"
+    ],
+    "terminal.integrated.persistentSessionScrollback": 1000,
+    "terminal.integrated.scrollback": 10000,
+    "cursor.cpp.enablePartialAccepts": true,
+    "gitlens.views.scm.grouped.views": {
+        "commits": true,
+        "branches": true,
+        "remotes": true,
+        "stashes": true,
+        "tags": true,
+        "worktrees": true,
+        "contributors": true,
+        "fileHistory": false,
+        "repositories": true,
+        "searchAndCompare": true,
+        "launchpad": false
+    },
+    "[cpp]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools"
+    },
+    "[dockercompose]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2,
+        "editor.autoIndent": "advanced",
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    "[github-actions-workflow]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    }
 }

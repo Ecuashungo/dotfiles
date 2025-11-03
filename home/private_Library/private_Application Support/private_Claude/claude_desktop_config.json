@@ -6,6 +6,43 @@
       "args": [
         "@anaisbetts/mcp-installer"
       ]
+    },
+    "server-filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/tmp",
+        "/Users/claudio/home/AI_konwledge_base"
+      ]
+    },
+    "memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "env": {
+        "MEMORY_PERSIST": "true",
+        "MEMORY_PATH": "./memory.json"
+      }
+    },
+    "n8n-mcp": {
+      "command": "npx",
+      "args": [
+        "n8n-mcp"
+      ],
+      "env": {
+        "MCP_MODE": "stdio",
+        "LOG_LEVEL": "error",
+        "DISABLE_CONSOLE_OUTPUT": "true"
+      }
+    },
+    "server-sequential-thinking": {
+      "command": "uvx",
+      "args": [
+        "@smithery-ai/server-sequential-thinking"
+      ]
     }
   }
 }
