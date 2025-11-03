@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chezmoi diff:*)",
+      "Bash(chezmoi source-path:*)",
+      "Bash(chezmoi re-add:*)",
+      "Bash(cat:*)",
+      "Bash(plutil:*)",
+      "Bash(find home/private_Library -name \"*.plist\" -type f -exec sh -c 'file \"\"$1\"\" | grep -q \"\"binary\"\" && plutil -convert xml1 \"\"$1\"\" && echo \"\"Converted: $1\"\"' _ {} ;)",
+      "Bash(find home/private_Library/private_Application Support/Alfred -name \"*.plist\" -type f -exec sh -c 'file \"\"$1\"\" | grep -q \"\"binary\"\" && plutil -convert xml1 \"\"$1\"\" && echo \"\"Converted: $1\"\"' _ {} ;)",
+      "Bash(find home/private_Library -name \"*.plist\" -type f -exec sh -c 'echo -n \"\"\"\"$1: \"\"\"\" && file \"\"\"\"$1\"\"\"\" | grep -o \"\"\"\"XML\\|binary\"\"\"\"' _ {})",
+      "Bash(chezmoi data:*)",
+      "Bash(git diff:*)",
+      "Bash(chezmoi --version:*)",
+      "Bash(chezmoi verify:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

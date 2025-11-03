@@ -90,7 +90,6 @@ plugins=(git
 	zsh-syntax-highlighting
 	extract
 	you-should-use
-	zsh-bat	
 	fzf
 	fzf-tab	)
 
@@ -164,6 +163,15 @@ done
 # Rust Cargo binaries
 export PATH="$HOME/.cargo/bin:$PATH"
 
+export NVM_DIR="$HOME/.nvm"
+[ -s "$(brew --prefix nvm)/nvm.sh" ] && \. "$(brew --prefix nvm)/nvm.sh"
+
+# Docker Desktop CLI completions
+if [ -d "$HOME/.docker/completions" ]; then
+    fpath=($HOME/.docker/completions $fpath)
+    autoload -Uz compinit
+    compinit
+fi
 
 {{ else if eq .chezmoi.os "linux" -}}
 #####################   LINUX   #####################
@@ -172,5 +180,40 @@ eval "$(zoxide init --cmd j zsh)"
 
 
 {{ end -}}
+
+# Chezmoi helper function: re-add plist files and convert to XML
+chezmoi-readd-plist() {
+    if [ -z "$1" ]; then
+        echo "Usage: chezmoi-readd-plist <path-to-plist>"
+        echo "Example: chezmoi-readd-plist ~/.Library/Preferences/com.knollsoft.Rectangle.plist"
+        return 1
+    fi
+
+    chezmoi re-add "$1" && \
+    cd ~/.local/share/chezmoi && \
+    find home/private_Library -name "*.plist" -type f -exec sh -c 'file "$1" | grep -q "binary" && plutil -convert xml1 "$1" && echo "Converted: $1"' _ {} \; && \
+    cd -
+}
+
+# Chezmoi helper function: convert all plists in source state to XML
+chezmoi-convert-plists() {
+    cd ~/.local/share/chezmoi && \
+    find home/private_Library -name "*.plist" -type f -exec sh -c 'file "$1" | grep -q "binary" && plutil -convert xml1 "$1" && echo "Converted: $1"' _ {} \; && \
+    echo "All plists converted to XML format" && \
+    cd -
+}
+
+# Chezmoi helper function: show diff excluding plist files with no content changes
+chezmoi-diff-clean() {
+    local output=$(chezmoi diff "$@" 2>&1)
+
+    # If there are actual diffs (lines starting with +/- that aren't just file headers)
+    if echo "$output" | grep -q '^[+-][^+-]'; then
+        echo "$output"
+    else
+        # Just show files with actual content changes, filter out plist-only diffs
+        echo "$output" | grep -v "\.plist$" || echo "No significant differences found (plist files match via textconv)"
+    fi
+}
 
 
