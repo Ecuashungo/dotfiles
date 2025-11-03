@@ -4,6 +4,17 @@
 <dict>
 	<key>customSites</key>
 	<dict>
+		<key>09351DF9-E3E9-47DB-B2E9-5630EBDDBFD9</key>
+		<dict>
+			<key>enabled</key>
+			<true/>
+			<key>keyword</key>
+			<string>nasdown</string>
+			<key>text</key>
+			<string>VNAS Download</string>
+			<key>url</key>
+			<string>https://vnas-cf.noodlefish-iguana.ts.net/download/</string>
+		</dict>
 		<key>123A7343-26C7-450D-B058-5784B8FC54E7</key>
 		<dict>
 			<key>enabled</key>
@@ -128,6 +139,17 @@
 			<key>url</key>
 			<string>https://adventurenas.de5.quickconnect.to</string>
 		</dict>
+		<key>9D63EB96-E97A-43B1-B8D2-1A2C8E5811CD</key>
+		<dict>
+			<key>enabled</key>
+			<true/>
+			<key>keyword</key>
+			<string>orq</string>
+			<key>text</key>
+			<string>OSD Req</string>
+			<key>url</key>
+			<string>obsidian://adv-uri?vault=Main&amp;filepath=99%20Work%2F0%20OneSec%2FOneSecNotes%2F10%20Projects%2FRequirements%2FRequirements%20Gathering.md&amp;mode=append&amp;data=-%20{query}</string>
+		</dict>
 		<key>B341701C-BA74-423A-9A6B-766EA31811A1</key>
 		<dict>
 			<key>enabled</key>
@@ -153,6 +175,17 @@
 			<string>Quick Synology Video</string>
 			<key>url</key>
 			<string>https://adventurenas.de5.quickconnect.to/?launchApp=SYNO.SDS.VideoStation.AppInstance</string>
+		</dict>
+		<key>C3AFD500-BB53-43D6-B455-0B965BA7DF79</key>
+		<dict>
+			<key>enabled</key>
+			<true/>
+			<key>keyword</key>
+			<string>ot</string>
+			<key>text</key>
+			<string>OSD Thoughts</string>
+			<key>url</key>
+			<string>obsidian://adv-uri?vault=Main&amp;filepath=99%20Work%2F0%20OneSec%2FOneSecThoughts%2FStatus%20Quo%20OneSec.md&amp;mode=append&amp;data=-%20{query}</string>
 		</dict>
 		<key>C680E3F0-FDEF-47CE-A7BC-F4AED5E83561</key>
 		<dict>
